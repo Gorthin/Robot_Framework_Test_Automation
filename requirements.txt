@@ -1,0 +1,2 @@
+robotframework==7.5.1
+TestObject==1.0.0.post1
