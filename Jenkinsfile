@@ -29,7 +29,7 @@ pipeline {
                 echo "Testing..."
                 sh '''
                     . venv/bin/activate
-                    robot --outputdir results .
+                    robot --outputdir results project10 project3
                 '''
             }
         }
@@ -46,7 +46,15 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'results/**', allowEmptyArchive: true
+            robot(
+                outputPath: 'results',
+                outputFileName: 'output.xml',
+                logFileName: 'log.html',
+                reportFileName: 'report.html',
+                passThreshold: 100.0,
+                unstableThreshold: 80.0,
+                otherFiles: '*.png'
+            )
             cleanWs()
         }
     }
