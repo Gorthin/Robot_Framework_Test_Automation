@@ -1,9 +1,10 @@
 *** Settings ***
 Library  RequestsLibrary
 Library  SeleniumLibrary  # only used to display something we get back from API test
+Resource  ../Web/Chrome.robot
 
 *** Variables ***
-
+${BROWSER} =  chrome
 
 *** Keywords ***
 Check Github Username
@@ -34,4 +35,4 @@ Display Emoji
     # Check the Response body
     ${json} =  Set Variable  ${response.json()}
     ${emoji_url} =  Set Variable  ${json['aerial_tramway']}
-    Open Browser  ${emoji_url}  chrome
+    Open Browser For Automation    ${emoji_url}    ${BROWSER}

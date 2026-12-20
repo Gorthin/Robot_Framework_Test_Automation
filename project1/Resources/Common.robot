@@ -2,13 +2,14 @@
 Library  SeleniumLibrary
 Library  String
 Library  Process
-Resource    ../Tests/Amazon.robot
+Resource    ../../libraries/Resources/Web/Chrome.robot
+Resource    ../Data/InputData.robot
 
 *** Variables ***
 
 *** Keywords ***
 Begin Web Test
-    Open Browser  about:blank  ${BROWSER}
+    Open Browser For Automation    about:blank    ${BROWSER}
 
 End Web Test
     close browser

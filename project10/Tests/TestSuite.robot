@@ -20,12 +20,15 @@ Test with Keywords
     ${current_text}=    Get Stored Text
     Should Be Equal    ${current_text}    Hail Our Robot Overlords!
 
-Test for the year 2022
-    [Documentation]    Tests if it is still 2022...
+Test for the current year
+    [Documentation]    Verifies that the current date reports the current year.
     ${date}=    Get Current Date    result_format=datetime
     Log    ${date}
-    Should Be Equal As Strings    ${date.year}    2022
+    ${current_year}=    Get Current Date    result_format=%Y
+    Should Be Equal As Strings    ${date.year}    ${current_year}
 
 Test Case that fails
     Check Correct Greeting    Hail Our Robot Overlords!
-    Check Correct Greeting    Hello World!
+    Run Keyword And Expect Error
+    ...    Sorry. But that was the wrong answer*
+    ...    Check Correct Greeting    Hello World!

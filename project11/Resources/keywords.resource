@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation     This is a resource file, that can contain variables and keywords.
 ...               Keywords defined here can be used where this Keywords.resource in loaded.
-Library           CustomLibrary.py    tc_session_reset=False
+Library           ../Libraries/CustomLibrary.py    tc_session_reset=False
 
 
 *** Variables ***
@@ -63,4 +63,4 @@ Get User Details By Name
     END
     ${user_details}=    Get User Details    ${user_id}
     Log    ${user_details}
-    [Return]    ${user_details}
+    RETURN    ${user_details}

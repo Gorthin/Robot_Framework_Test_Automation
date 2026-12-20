@@ -2,7 +2,7 @@
 Library  XML
 
 *** Variables ***
-${XML_MENU_PATH} =  inputs/xml/menu.xml
+${XML_MENU_PATH} =  ${CURDIR}/../Inputs/XML/menu.xml
 ${EXPECTED_MENU_COUNT} =  1
 ${EXPECTED_FOOD_COUNT} =  5
 

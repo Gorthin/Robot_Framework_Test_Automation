@@ -1,2 +1,7 @@
 robotframework==7.5.1
+robotframework-seleniumlibrary
+robotframework-requests
+robotframework-databaselibrary
+pymysql
+pymssql
 TestObject==1.0.0.post1

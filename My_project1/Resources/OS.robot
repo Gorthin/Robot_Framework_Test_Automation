@@ -2,8 +2,7 @@
 Library  SeleniumLibrary
 Library  OperatingSystem
 
-Resource  ./My_project1/Tests/Google.robot
-Resource  ../Resources/PO/OSKeywords.robot
+Resource  ../Data/InputData.robot
 Resource  ../Resources/PO/LandingPage.robot
 Resource  ../Resources/PO/TopNav.robot
 Resource  ../Resources/PO/SearchResults.robot
@@ -14,7 +13,6 @@ ${output_directory} =  Outputs
 ${directory_1} =  first directory
 ${directory_2} =  second directory
 ${file_1} =  LTE_(telecommunication).pdf
-${using_directory} =  \Results\\Downloads
 
 *** Keywords ***
 #Create unique folder
@@ -24,6 +22,11 @@ Downloading LTE as PDF
     ${download directory}    Join Path    ${OUTPUT DIR}    Downloads    #_${now}
     Create Directory    ${download directory}
     ${chrome options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys, selenium.webdriver
+    Call Method    ${chrome options}    add_argument    --headless=new
+    Call Method    ${chrome options}    add_argument    --no-sandbox
+    Call Method    ${chrome options}    add_argument    --disable-dev-shm-usage
+    Call Method    ${chrome options}    add_argument    --disable-gpu
+    Call Method    ${chrome options}    add_argument    --window-size=1920,1080
     # list of plugins to disable. disabling PDF Viewer is necessary so that PDFs are saved rather than displayed
     ${disabled}    Create List    Chrome PDF Viewer
     ${prefs}    Create Dictionary    download.default_directory=${download directory}    plugins.plugins_disabled=${disabled}
@@ -51,7 +54,7 @@ Download should be done
     Should Not Match Regexp    ${files[0]}    (?i).*\\.tmp    Chrome is still downloading a file
     ${file}    Join Path    ${directory}    ${files[0]}
     Log    File was successfully downloaded to ${file}
-    [Return]    ${file}
+    RETURN    ${file}
 
 Create the Base Directory
     Create Directory  ${output_directory}
@@ -68,7 +71,7 @@ Create Directory 2
     Should Exist  ${directory_path}
 
 Copy File 1 from Directory 1 to Directory 2
-    ${source_path} =  Join Path  ${using_directory}  ${file_1}
+    ${source_path} =  Join Path  ${OUTPUT DIR}  Downloads  ${file_1}
     ${target_path} =  Join Path  ${output_directory}  ${directory_1}
 
     Copy File  ${source_path}  ${target_path}

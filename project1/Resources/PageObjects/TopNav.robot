@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation  Amazon top navigation
 Library  SeleniumLibrary
-Resource  ./project1/Tests/Amazon.robot
+Resource  ../../Data/InputData.robot
 
 *** Variables ***
 ${TOPNAV_SEARCH_BAR} =  id=twotabsearchtextbox

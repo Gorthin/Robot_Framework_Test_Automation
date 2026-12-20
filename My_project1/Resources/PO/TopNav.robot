@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation  Google top navigation
 Library  SeleniumLibrary
-Resource  ./My_project1/Tests/Google.robot
+Resource  ../../Data/InputData.robot
 
 *** Variables ***
 ${TOPNAV_SEARCH_BAR} =  id=searchInput

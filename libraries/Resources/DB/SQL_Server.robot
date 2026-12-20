@@ -1,7 +1,7 @@
 *** Settings ***
 Library  DatabaseLibrary
 Library  String
-Library  Dialogs
+Library  OperatingSystem
 
 
 *** Variables ***
@@ -12,6 +12,7 @@ ${DB_USER_PASSWORD} =  Demoscript1!
 ${DB_HOST} =  sql1100.shared-servers.com
 ${DB_PORT} =  1090
 ${PREVIOUS_ROW_COUNT}
+${FIRST_NAME}
 
 *** Keywords ***
 Connect
@@ -23,9 +24,7 @@ Save Current Row Count
     Log  ${current_row_count}
 
 Get Input Data
-    # from the dialogs library
-    ${name} =  Get Value From User  Enter a First Name
-    # save it at the suite scope so subsequent test can use it
+    ${name}=    Get Environment Variable    DB_TEST_FIRST_NAME    Robot Framework
     Set Suite Variable  ${FIRST_NAME}  ${name}
 
 Insert Record

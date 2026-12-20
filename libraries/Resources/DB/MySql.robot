@@ -2,17 +2,18 @@
 Library  DatabaseLibrary
 Library  String
 Library  DateTime
-Library  Dialogs
+Library  OperatingSystem
 
 *** Variables ***
 # Haven't figured out how to use variables for MySql connection string yet
-${MYSQL_DB_MODULE} =  pymssql
+${MYSQL_DB_MODULE} =  pymysql
 ${DB_NAME} =  rftutorial
 ${DB_USER_NAME} =  rftutorial
 ${DB_USER_PASSWORD} =  Demoscript1!
 ${DB_HOST} =  mysql1100.shared-servers.com
 ${DB_PORT} =  1091
 ${PREVIOUS_ROW_COUNT}
+${FIRST_NAME}
 
 *** Keywords ***
 # replace the server & credentials with your own
@@ -26,9 +27,7 @@ Save Current Row Count
     Log  ${current_row_count}
 
 Get Input Data
-    # from the dialogs library
-    ${name} =  Get Value From User  Enter a First Name
-    # save it at the suite scope so subsequent test can use it
+    ${name}=    Get Environment Variable    DB_TEST_FIRST_NAME    Robot Framework
     Set Suite Variable  ${FIRST_NAME}  ${name}
 
 Insert Record

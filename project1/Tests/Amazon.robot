@@ -8,11 +8,6 @@ Test Setup  Common.Begin Web Test
 Test Teardown  Common.End Web Test
 Suite Teardown  Cleaning Testing Data
 
-*** Variables ***
-${BROWSER} =  chrome
-${START_URL} =  http://www.amazon.com
-${SEARCH_TERM} =  Ferrari 458
-
 *** Test Cases ***
 Logged out user can search for products
     [Tags]  Current

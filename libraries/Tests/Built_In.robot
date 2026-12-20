@@ -1,5 +1,6 @@
 *** Settings ***
 Library  SeleniumLibrary
+Resource  ../Resources/Web/Chrome.robot
 Documentation  Checking out the built-in library
 
 # Many ways to run:
@@ -10,11 +11,13 @@ Documentation  Checking out the built-in library
 *** Variables ***
 ${GLOBAL1} =  I am global variable 1
 ${SOME_GLOBAL_DATA}
+${SOME_SUITE_DATA} =    This is available within all tests in this suite
+${BROWSER} =  chrome
 
 *** Test Cases ***
 Declare and set variables
     ${some_test_data} =  Set Variable  This is only available within this test
-    Set Test Variable  ${more_test_data}  This is also only available within this test
+    Set Test Variable    \${more_test_data}    This is also only available within this test
 
     # available in all tests in the current set suite
     Set Suite Variable  ${some_suite_data}  This is available within all tests in this suite
@@ -24,7 +27,7 @@ Declare and set variables
 
 Logging stuff
     [Tags]  BuiltIn
-    Comment  ${unset_variable}
+    Comment    \${unset_variable}
     Comment  Just a random comment
     Comment  ${GLOBAL1}
     Log  I have something to say
@@ -37,7 +40,7 @@ Logging stuff
 
 Ignore failures in this test
     [Tags]  BuiltIn
-    Open Browser  http://www.amazon.com  chrome
+    Open Browser For Automation    http://www.amazon.com    ${BROWSER}
 
     # notice the log will contain a summary of errors which were encountered
     Run Keyword And Continue On Failure  Wait Until Page Contains  This text doesn't exist

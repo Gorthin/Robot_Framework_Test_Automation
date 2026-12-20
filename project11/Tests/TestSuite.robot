@@ -2,10 +2,10 @@
 Documentation     A test suite for valid login.
 ...
 ...               Keywords are imported from the resource file
-Resource          keywords.resource
+Resource          ../Resources/keywords.resource
 Suite Setup       Connect to Server
 Test Teardown     Logout User
-Suite Teardown    Disconnect
+Suite Teardown    Close Server Connection
 
 *** Test Cases ***
 Access All Users With Admin Rights
@@ -52,6 +52,6 @@ Access Other Users Details With User Rights
     [Documentation]    Tests does fail, due to insufficiant rights...
     [Setup]    Login User     ironman    1234567890
     Get User Details By Name    ironman
-    Get User Details By Name    hulk
-    Log     This keyword not be executed
+    Run Keyword And Expect Error    PermissionError*
+    ...    Get User Details By Name    hulk
     [Teardown]    Log    This is executed.

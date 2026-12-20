@@ -2,7 +2,7 @@
 Documentation     A test suite for valid login.
 ...
 ...               Keywords are imported from the resource file
-Resource          keywords.resource
+Resource          ../Resources/keywords.resource
 Default Tags      positive
 
 *** Test Cases ***

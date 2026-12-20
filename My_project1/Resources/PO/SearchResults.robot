@@ -1,6 +1,6 @@
 *** Settings ***
 Library  SeleniumLibrary
-Resource  ./My_project1/Tests/Google.robot
+Resource  ../../Data/InputData.robot
 
 *** Keywords ***
 Verify Search Completed

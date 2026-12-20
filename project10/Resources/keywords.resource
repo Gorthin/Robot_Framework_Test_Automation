@@ -20,7 +20,7 @@ Verify Stored Text Length
     Length Should Be    ${stored_text}    ${expected_length}
 
 Get Stored Text
-    [Return]    ${stored_text}
+    RETURN    ${stored_text}
 
 Check Correct Greeting
     [Arguments]    ${greeting}

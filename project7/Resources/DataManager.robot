@@ -7,4 +7,4 @@ Library  ../CustomLibs/Csv.py
 Get CSV Data
     [Arguments]  ${FilePath}
     ${Data} =  read csv file  ${FilePath}
-    [Return]  ${Data}
+    RETURN    ${Data}
