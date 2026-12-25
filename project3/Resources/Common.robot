@@ -8,7 +8,7 @@ ${BROWSER} =    chrome
 *** Keywords ***
 Begin Web Test
     set selenium timeout  30 seconds
-    Open Browser For Automation    about:blank    ${BROWSER}    options=add_argument("--headless")
+    Open Browser For Automation    about:blank    ${BROWSER}
 
 End Web Test
     Close Browser
