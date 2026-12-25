@@ -29,7 +29,7 @@ pipeline {
                 echo "Testing..."
                 sh '''
                     . venv/bin/activate
-                    robot --outputdir results project10 project3
+                    robot --outputdir results -v BROWSER:headlesschrome project10 project3
                 '''
             }
         }
